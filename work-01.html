@@ -55,7 +55,37 @@
 
   .navfoot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding:1.4rem 0 2.5rem;font-size:12px;letter-spacing:.06em;text-transform:uppercase;}
   .navfoot a{color:var(--dim);transition:color .2s;} .navfoot a:hover{color:var(--fg);}
+
+/* 이미지 감싸는 박스와 이미지 스타일 정렬 */
+.piece {
+  max-width: 800px;      /* 데스크탑에서 이미지가 늘어날 수 있는 최대 가로폭 */
+  margin: 4rem auto;     /* 위아래 4rem 여백, 좌우 auto로 정중앙 정렬 */
+  padding: 0 2rem;       /* 모바일 화면으로 줄어들었을 때 최소한의 좌우 여백 */
+}
+
+.piece-media {
+  width: 100%;
+  display: flex;
+  justify-content: center; /* 이미지 중앙 정렬 */
+  margin-bottom: 2rem;    /* 이미지와 아래 텍스트 사이의 간격 */
+}
+
+.piece-media img {
+  width: 100%;           /* 부모 박스(max-width: 800px)에 맞게 꽉 채움 */
+  height: auto;          /* 가로 비율에 맞춰 세로 크기 자동 조절 */
+  display: block;
+  border-radius: 4px;    /* 선택사항: 이미지 모서리를 부드럽게 살짝 깎음 */
+}
+
+.piece-info {
+  max-width: 100%;       /* 텍스트도 이미지 가로폭에 맞춰 정렬 */
+  text-align: left;      /* 텍스트는 좌측 정렬 (중앙 정렬을 원하시면 center로 변경) */
+}
+
+
 </style>
+
+
 </head>
 <body>
 
@@ -81,29 +111,31 @@
   </nav>
 
   <article class="head">
-    <div class="cat">branding — 2026</div>
-    <h1>작품 제목</h1>
-    <p class="desc">여기에 작품 설명을 적어주세요. 프로젝트의 배경, 컨셉, 작업 과정 등을 자유롭게 서술할 수 있습니다.</p>
+    <div class="cat">image making — 2025</div>
+    <h1>구조와 스킨</h1>
+    <p class="desc">photoshop, illustrator, tiktok</p>
   </article>
 
   <div class="specs">
-    <div class="s"><div class="k">year</div><div class="v">2026</div></div>
-    <div class="s"><div class="k">category</div><div class="v">branding</div></div>
+    <div class="s"><div class="k">year</div><div class="v">2025</div></div>
+    <div class="s"><div class="k">category</div><div class="v">image making</div></div>
     <div class="s"><div class="k">role</div><div class="v">Design</div></div>
     <div class="s"><div class="k">client</div><div class="v">Personal</div></div>
   </div>
 
-  <div class="gallery">
-    <div class="img">image 01</div>
-    <div class="img">image 02</div>
-    <div class="img tall">image 03</div>
-  </div>
+  <article class="piece fade">
+     <div class="piece-media">
 
-  <div class="navfoot">
-    <a href="index.html">&lt;&lt; back to index</a>
-    <a href="work-02.html">next: work 02 &gt;&gt;</a>
-  </div>
-
+<img src="media/imagemaking1.jpg" >
+      </div>
+      <div class="piece-info">
+        <div>
+          <h2 class="piece-title">구조와 스킨</h2>
+          <div class="piece-year">2025 · 개인작업</div>
+        </div>
+        <p class="piece-desc">구조를 짜고 그 위에 스킨을 입힌다.</p>
+      </div>
+    </article>
 <script>
   const menu=document.getElementById('menu'),ov=document.getElementById('overlay');
   document.getElementById('menuBtn').onclick=()=>{menu.classList.add('open');ov.classList.add('show');};
@@ -111,5 +143,7 @@
   ov.onclick=()=>{menu.classList.remove('open');ov.classList.remove('show');};
   document.querySelectorAll('.yhead').forEach(function(b){b.addEventListener('click',function(){b.parentElement.classList.toggle('open');});});
 </script>
+
+
 </body>
 </html>
